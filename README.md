@@ -2,92 +2,92 @@
 
 **Demo:** https://yotoo.site
 
-Yutu é um app web para reservar passeios e experiências, com pagamento em **USDCx** na rede **Aleo**. O viajante reserva, o valor fica protegido em um contrato de escrow e é dividido entre os parceiros e a plataforma.
+Yutu is a web app for booking tours and experiences, paid in **USDCx** on the **Aleo** network. The traveler books, the amount is held in an escrow contract, and it is split between the partners and the platform.
 
-> A demo atual roda em **testnet**, sem dinheiro real.
+> The current demo runs on **testnet**, with no real money.
 
-## Telas
+## Screens
 
 <p align="center">
-  <img src="1000169021.png" width="240" alt="Tela inicial">
-  <img src="1000169022.png" width="240" alt="Reservas">
-  <img src="1000169023.png" width="240" alt="Saldo em reais e USDCx">
+  <img src="1000169021.png" width="240" alt="Home screen">
+  <img src="1000169022.png" width="240" alt="Bookings">
+  <img src="1000169023.png" width="240" alt="Balance in reais and USDCx">
 </p>
 
-## O que o app faz
+## What the app does
 
-- Parceiros pedem acesso, e um administrador aprova.
-- Reserva paga em USDCx e guardada no contrato.
-- O preço inclui 10% de taxa da plataforma.
+- Partners request access, and an administrator approves them.
+- Bookings are paid in USDCx and held in the contract.
+- The price includes a 10% platform fee.
 
-## Rampa: como o saldo entra
+## On-ramp: how funds get in
 
-A rampa leva USDC até a carteira do usuário como USDCx privado:
+The on-ramp brings USDC to the user's wallet as private USDCx:
 
 ```
 Fiat
   → USDC (Base)
   → Circle CCTP → Arc
-  → Circle xReserve → USDCx na tesouraria Aleo
-  → transferência privada → carteira do usuário
+  → Circle xReserve → USDCx in the Aleo treasury
+  → private transfer → user's wallet
 ```
 
-Ela roda em um processo separado e só conclui o pedido depois da confirmação na rede.
+It runs in a separate process and only completes the order after the network confirms it.
 
-No uso real, a entrada é **somente pela Pods** (`PIX_RAMP=pods`): o usuário paga por Pix e recebe USDCx.
+In real use, deposits go **only through Pods** (`PIX_RAMP=pods`): the user pays by Pix and receives USDCx.
 
-O modo `pool` existe apenas para testes. Ele usa uma reserva de USDC de teste, para endereços autorizados.
+The `pool` mode exists only for testing. It uses a test USDC reserve, for authorized addresses.
 
-## Fiat e USDCx: como é o pagamento
+## Fiat and USDCx: how payment works
 
-**Entrada (Pix → USDCx):** o usuário informa o valor em reais e paga por Pix. A Pods confirma o pagamento e a rampa entrega o USDCx na carteira.
+**Deposit (Pix → USDCx):** the user enters an amount in reais and pays by Pix. Pods confirms the payment and the on-ramp delivers USDCx to the wallet.
 
-**Reserva (USDCx):** o passeio é pago em USDCx, direto para o escrow na Aleo.
+**Booking (USDCx):** the tour is paid in USDCx, directly into the escrow on Aleo.
 
-**Saída (USDCx → Pix):** feita pela Efí (`PIX_OUT=efi` e `npm run pix`):
+**Withdrawal (USDCx → Pix):** handled by Efí (`PIX_OUT=efi` and `npm run pix`):
 
-1. O usuário envia USDCx privado para a tesouraria de saída.
-2. O servidor confere o valor recebido na rede.
-3. A Efí envia o Pix.
-4. Se o Pix não for realizado, o USDCx é devolvido.
+1. The user sends private USDCx to the withdrawal treasury.
+2. The server checks the amount received on the network.
+3. Efí sends the Pix.
+4. If the Pix is not completed, the USDCx is refunded.
 
-Na demo, a entrada e a saída usam os ambientes de teste.
+In the demo, deposits and withdrawals use the test environments.
 
-## Como rodar
+## How to run
 
-Requisitos: **Node.js 24**.
+Requirements: **Node.js 24**.
 
 ```bash
 git clone https://github.com/riquelima805/Yutu.git
 cd Yutu
 npm ci
-cp .env.example .env   # preencha antes de iniciar
+cp .env.example .env   # fill in before starting
 npm run build
-npm start              # porta 4000
+npm start              # port 4000
 ```
 
-Em outro terminal, se for usar a rampa:
+In another terminal, if you're using the on-ramp:
 
 ```bash
 npm run ramp
 ```
 
-### Principais variáveis do `.env`
+### Main `.env` variables
 
-| Variável | Para que serve |
+| Variable | Purpose |
 |---|---|
-| `ORIGIN` | Endereço público com HTTPS |
-| `SMTP_*` | Envio do código de cadastro |
-| `PROVABLE_API_KEY`, `PROVABLE_CONSUMER_ID` | Provas delegadas na Aleo |
-| `TEST_PLATFORM_ADDRESS`, `TEST_ARBITER_COMMITMENT` | Contrato de reservas |
-| `PIX_RAMP`, `POOL_ADDRESSES` | Modo da rampa e quem pode usar |
-| `BRIDGE_EVM_*`, `TREASURY_*` | Carteiras de teste da ponte |
+| `ORIGIN` | Public address with HTTPS |
+| `SMTP_*` | Sends the signup code |
+| `PROVABLE_API_KEY`, `PROVABLE_CONSUMER_ID` | Delegated proving on Aleo |
+| `TEST_PLATFORM_ADDRESS`, `TEST_ARBITER_COMMITMENT` | Booking contract |
+| `PIX_RAMP`, `POOL_ADDRESSES` | On-ramp mode and who can use it |
+| `BRIDGE_EVM_*`, `TREASURY_*` | Test bridge wallets |
 
-## Produção
+## Production
 
-Use HTTPS. O Node escuta apenas em `127.0.0.1:4000`, então coloque um proxy (por exemplo, Nginx) na frente. Preserve a pasta `data/`, onde fica o banco.
+Use HTTPS. Node listens only on `127.0.0.1:4000`, so put a proxy (for example, Nginx) in front of it. Keep the `data/` folder, where the database lives.
 
-## Testes
+## Tests
 
 ```bash
 npm test
