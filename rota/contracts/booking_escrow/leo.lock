@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "git": [],
+  "network": [
+    {
+      "name": "merkle_tree.aleo",
+      "network": "testnet",
+      "edition": 1,
+      "checksum": "b70c6d7a122125565a75f669744408374125249a4dd8ee0418b8201285f8b1a9"
+    },
+    {
+      "name": "test_usdcx_freezelist.aleo",
+      "network": "testnet",
+      "edition": 1,
+      "checksum": "9fbe2b11c3fbf8687a8307e5b69213f03c14b803124cab69858015480bfbcb20"
+    },
+    {
+      "name": "test_usdcx_multisig_core.aleo",
+      "network": "testnet",
+      "edition": 0,
+      "checksum": "67195dac26c6f715d9c556f62f9268e588fe7653df6ef51f4414e48619b7ec2b"
+    },
+    {
+      "name": "test_usdcx_stablecoin.aleo",
+      "network": "testnet",
+      "edition": 2,
+      "checksum": "5154379958baae40af78b98fddb24049ab4af4ecff0f888e7903aaa776fa69fe"
+    }
+  ]
+}

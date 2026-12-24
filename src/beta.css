@@ -1,0 +1,595 @@
+@import "@fontsource-variable/inter";
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f1f6f7;
+  color: #143851;
+  font:
+    15px/1.48 "Inter Variable",
+    sans-serif;
+}
+main {
+  max-width: 620px;
+  margin: auto;
+  padding: 0 16px 90px;
+  overflow-wrap: anywhere;
+}
+header,
+article,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  height: 70px;
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+select {
+  padding: 9px;
+  border: 1px solid #cedeeb;
+  border-radius: 12px;
+  background: white;
+}
+aside,
+[role="alert"] {
+  text-align: center;
+  padding: 9px;
+  background: #fff1c9;
+  color: #7b5205;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+[role="alert"] {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #ffded7;
+  color: #981806;
+}
+fieldset {
+  padding: 0;
+  border: none;
+  margin: 0;
+  min-width: 0;
+}
+.hero {
+  background:
+    linear-gradient(90deg, #032e48ed, #05293b33),
+    url(/paraty.jpg) center 52% / cover;
+  color: white;
+  padding: 42px 22px;
+  border-radius: 22px;
+  margin-top: 16px;
+}
+.hero small {
+  color: white;
+  letter-spacing: 1px;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+section,
+fieldset > form,
+.new {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #dce8eb;
+}
+label,
+summary {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+summary,
+.upload {
+  color: #0d5f73;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+input:not([type="checkbox"]),
+button,
+.upload {
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  border-radius: 13px;
+  border: 1px solid #cadbe2;
+  margin-top: 7px;
+  min-width: 0;
+}
+button,
+.upload {
+  cursor: pointer;
+  background: #103e5a;
+  color: white;
+  font-weight: 600;
+  border: none;
+  text-align: center;
+}
+button:disabled {
+  opacity: 0.55;
+}
+.light,
+.upload {
+  background: #e5f2f5;
+  color: #196172;
+  text-decoration: none;
+}
+nav {
+  background: #f1f6f7;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 0;
+}
+nav button {
+  font-size: clamp(10px, 2.7vw, 13px);
+  padding: 10px 1px;
+  background: transparent;
+  color: #506879;
+  flex: 1;
+}
+nav svg,
+.share img {
+  display: block;
+  margin: 0 auto 4px;
+  max-width: 100%;
+}
+.active {
+  background: #103e5a;
+  color: white;
+}
+article {
+  border-top: 1px solid #e3ebee;
+  padding: 12px 0;
+}
+small,
+p {
+  color: #526779;
+}
+section strong {
+  color: #0f677d;
+  font-size: 13px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.metrics div,
+.backup {
+  background: #eef4f6;
+  border-radius: 12px;
+  padding: 12px;
+  display: block;
+}
+.metrics b {
+  display: block;
+  font-size: 1.25rem;
+}
+.compact {
+  width: auto;
+  padding: 9px;
+  font-size: 13px;
+}
+.wallet {
+  border-bottom: 1px solid #dbe6ed;
+  padding-bottom: 10px;
+}
+article {
+  gap: 8px;
+}
+.terms {
+  border-left: 3px solid #0f677d;
+  padding: 6px 12px;
+  background: #f1f7f9;
+}
+.terms p {
+  font-size: 13px;
+  margin: 6px 0;
+}
+@media print {
+  body:has(.printing) * {
+    visibility: hidden;
+  }
+  .printing,
+  .printing * {
+    visibility: visible !important;
+  }
+  .printing {
+    position: absolute;
+    top: 1cm;
+    left: 1cm;
+    right: 1cm;
+  }
+  .printing button {
+    display: none;
+  }
+}
+body {
+  background: #f5f8f9;
+  color: #102f43;
+}
+header {
+  height: 60px;
+}
+.logo18,
+.info18,
+.destination small,
+.new summary,
+.row18,
+.query {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo18 {
+  color: #093952;
+  font-size: 26px;
+  letter-spacing: -1.4px;
+}
+.logo18 svg {
+  color: #0e687e;
+}
+main {
+  padding-bottom: calc(114px + env(safe-area-inset-bottom));
+}
+nav {
+  position: fixed;
+  inset: auto 0 0;
+  margin: auto;
+  max-width: 620px;
+  background: #fff;
+  border: 1px solid #dbe7ea;
+  box-shadow: 0 -6px 30px #1d4b5d0b;
+  border-radius: 22px 22px 0 0;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  z-index: 3;
+}
+nav button {
+  margin: 0;
+  padding: 10px 0;
+  font-size: clamp(9px, 2.45vw, 12px);
+  border-radius: 15px;
+  letter-spacing: -0.2px;
+}
+nav .active,
+.chips button[aria-pressed="true"],
+.times button[aria-pressed="true"],
+.month button[aria-pressed="true"] {
+  background: #11596b;
+  color: white;
+}
+aside {
+  font-size: 12px;
+  padding: 6px 10px;
+  color: #754b0f;
+  background: #fff0d2;
+}
+.destination {
+  margin-top: 14px;
+  background:
+    linear-gradient(105deg, #062941df, #06294130),
+    url("/paraty.jpg") center/cover;
+  border-radius: 23px;
+  padding: 29px 18px 17px;
+  color: white;
+}
+.destination h1 {
+  line-height: 1.13;
+  font-size: clamp(26px, 6.9vw, 37px);
+  max-width: 340px;
+  margin: 10px 0 24px;
+}
+.destination small {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  color: #fff;
+}
+.query {
+  background: white;
+  border-radius: 14px;
+  color: #376778;
+  padding: 0 12px;
+}
+.query input[type="search"] {
+  padding: 13px 0;
+  margin: 0;
+  border: none;
+  font-size: 15px;
+}
+.chips,
+.times {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  margin-top: 14px;
+  scrollbar-width: thin;
+}
+.chips button,
+.times button {
+  width: auto;
+  white-space: nowrap;
+  color: #295469;
+  border: 1px solid #dce7e9;
+  background: white;
+  border-radius: 30px;
+  margin: 0;
+  font-size: 13px;
+  padding: 10px 14px;
+}
+.fieldPair,
+.rowSlot,
+.gallery,
+.photos18 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fieldPair label,
+.rowSlot label {
+  min-width: 0;
+  font-size: 13px;
+}
+.rowSlot {
+  grid-template-columns: minmax(0, 2fr) minmax(65px, 1fr);
+}
+.fieldPair input:not([type="checkbox"]),
+.rowSlot input:not([type="checkbox"]) {
+  font-size: 14px;
+  min-height: 46px;
+  height: 46px;
+  padding: 8px;
+}
+input[type="date"],
+input[type="datetime-local"] {
+  appearance: none;
+  background: #fff;
+  color: #163c50;
+}
+.row18 {
+  justify-content: space-between;
+}
+.clear18,
+.back18 {
+  width: auto;
+  background: none;
+  color: #0e687e;
+  margin: 0;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+.gallery {
+  gap: 16px;
+}
+button.tourCard {
+  margin: 0;
+  background: white;
+  overflow: hidden;
+  text-align: left;
+  color: inherit;
+  padding: 0 0 12px;
+  border: 1px solid #dfe9ed;
+  border-radius: 19px;
+  box-shadow: 0 5px 16px #15344b06;
+}
+.tourCard img,
+.cover18,
+.photos18 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.cardCopy {
+  padding: 12px 14px 0;
+}
+.cardCopy h3 {
+  margin: 6px 0;
+  line-height: 1.2;
+  font-size: 19px;
+}
+.cardCopy p {
+  margin: 5px 0 13px;
+  font-size: 13px;
+  font-weight: 450;
+}
+.cardCopy small,
+.stamp {
+  color: #12657a;
+  font-weight: 650;
+}
+.cardCopy b {
+  font-size: 17px;
+}
+.tourDetail {
+  padding: 16px;
+}
+.cover18 {
+  aspect-ratio: 2.2;
+  border-radius: 14px;
+  margin: 6px auto 15px;
+}
+.tourDetail h1 {
+  font-size: 26px;
+}
+.info18 svg {
+  flex-shrink: 0;
+  color: #0c6980;
+}
+.month {
+  border-top: 1px solid #e3eaed;
+  padding: 10px 0 16px;
+  margin-top: 14px;
+}
+.month .row18 b {
+  text-transform: capitalize;
+}
+.month .row18 button,
+.count button,
+.calGrid button {
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #0c5d71;
+  background: #e2eff2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin: 0;
+}
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px 0;
+  place-items: center;
+  margin: 12px 0;
+}
+.calGrid button {
+  width: 100%;
+  max-width: 37px;
+  font-size: 13px;
+  aspect-ratio: 1;
+  height: auto;
+}
+.calGrid button:disabled {
+  background: none;
+  color: #8395a0;
+}
+.times {
+  flex-wrap: wrap;
+}
+.count {
+  padding: 14px 0;
+  border-bottom: 1px solid #e2ecee;
+}
+.count .row18 {
+  gap: 14px;
+}
+.new summary,
+.pass18 summary {
+  margin: 0;
+  text-decoration: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pass18 {
+  background: #e9f3f6;
+  border-radius: 15px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.pass18 img {
+  border-radius: 10px;
+}
+.new select,
+.new textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  font: inherit;
+  border: 1px solid #cadbe2;
+  margin-top: 6px;
+  background: #fff;
+  color: inherit;
+}
+.new textarea {
+  min-height: 100px;
+}
+.photos18 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.photos18 button {
+  padding: 3px;
+  background: white;
+  overflow: hidden;
+}
+.photos18 img {
+  border-radius: 10px;
+  aspect-ratio: 1.15;
+}
+.photos18 button[aria-pressed="true"] {
+  background: #0c6980;
+}
+.slot18 {
+  border-top: 1px solid #dce7ea;
+  margin-top: 20px;
+  padding-top: 12px;
+}
+@media (max-width: 490px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tourCard img {
+    aspect-ratio: 2.1;
+  }
+  section,
+  .new {
+    padding: 16px;
+  }
+}
+.chips button,
+.times button {
+  flex: none;
+}
+.chips {
+  scrollbar-width: none;
+}
+html {
+  scroll-padding-bottom: 105px;
+  scroll-padding-top: 15px;
+}
+.share img {
+  scroll-margin-block: 12px;
+}
+input[type="search"]:focus {
+  outline: none;
+}
+.query:focus-within {
+  box-shadow: 0 0 0 3px #76bfd2;
+}
+.pass18 summary {
+  padding: 5px;
+}
+.pass18 p {
+  font-size: 14px;
+}
+@media (max-width: 360px) {
+  .rowSlot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+details.qr18 {
+  margin: 8px 0 0;
+  padding: 10px 14px;
+  background: #e2eff2;
+  border: 0;
+  border-radius: 14px;
+}
+.qr18 summary {
+  justify-content: center;
+  font-size: 14px;
+}
+.qr18 summary:before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: repeating-conic-gradient(#186274 0 25%, transparent 0 50%) 0
+    0/10px 10px;
+}

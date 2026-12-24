@@ -1,0 +1,47 @@
+{
+  "name": "react-vite-tailwind",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "pods:check":"node beta/pods-check.mjs",
+    "provable:check":"node beta/provable-check.mjs",
+    "preflight": "node beta/preflight.mjs",
+    "dev": "npm run build && npm start",
+    "build": "vite build && node beta/compress.mjs",
+    "preview": "npm start",
+    "test:wallet": "node --test src/wallet/keystore.test.ts src/wallet/account.test.ts src/wallet/balance.test.ts src/wallet/pay.test.ts src/wallet/booking.test.ts src/wallet/escrow.test.ts",
+    "start": "npm run preflight && node beta/server.mjs",
+    "ramp": "node beta/ramp-worker.mjs",
+    "ramp:base":"node beta/ramp-worker.mjs --base",
+    "pix": "node beta/pix-worker.mjs",
+    "beta:credit":"node beta/beta-credit.mjs",
+    "test": "node --test beta/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@provablehq/sdk": "0.13.2",
+    "@scure/base": "^2.5.1",
+    "clsx": "2.1.1",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^1.94.0",
+    "nodemailer": "^10.6.11",
+    "qrcode": "^1.5.4",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "sharp": "^0.35.6",
+    "tailwind-merge": "3.4.0",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  }
+}
